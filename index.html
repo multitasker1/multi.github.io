@@ -1,1 +1,46 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <title>Free Text to Speech</title>
+</head>
+<body>
 
+<h2>Text to Speech (FREE)</h2>
+
+<textarea id="text" rows="5" cols="40">
+नमस्ते, यह एक फ्री टेक्स्ट टू स्पीच वेबसाइट है।
+</textarea><br><br>
+
+<select id="voiceSelect"></select><br><br>
+
+<button onclick="speak()">🔊 Speak</button>
+
+<script>
+const synth = window.speechSynthesis;
+const voiceSelect = document.getElementById("voiceSelect");
+
+function loadVoices() {
+  const voices = synth.getVoices();
+  voiceSelect.innerHTML = "";
+  voices.forEach((voice, i) => {
+    const option = document.createElement("option");
+    option.value = i;
+    option.textContent = voice.name + " (" + voice.lang + ")";
+    voiceSelect.appendChild(option);
+  });
+}
+
+loadVoices();
+speechSynthesis.onvoiceschanged = loadVoices;
+
+function speak() {
+  const text = document.getElementById("text").value;
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.voice = synth.getVoices()[voiceSelect.value];
+  synth.speak(utterance);
+}
+</script>
+
+</body>
+</html>
